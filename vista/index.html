@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat con WebSocket y Reacciones</title>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+  <script src="funciones.js" defer></script>
+  <script src="animaciones.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h2>Chat WebSocket con Reacciones</h2>
+  
+  <!-- Sección de Conexión -->
+  <div id="conexion">
+    <input type="text" id="nicknameOrigen" placeholder="Tu nickname">
+    <button id="btnConectar" onclick="conectar()">Conectar</button>
+    <button id="btnDesconectar" onclick="desconectar()" disabled>Desconectar</button>
+  </div>
+  <br>
+
+  <!-- Sección de Canción -->
+  <div id="cancion">
+    <h3>Reproducción de canción:</h3>
+    <input type="text" id="cancionOrigen" placeholder="Nombre de canción" disabled>
+    <button id="btnEnviarCancion" onclick="enviarCancionServidor()" disabled>Iniciar Reproducción</button>
+    <button id="btnDesconectarCancion" onclick="desconectarCancion()" disabled>Detener Reproducción</button>
+    <div id="infoCancionActual" style="display: none; color: #007bff; font-weight: bold; margin-top: 10px;"></div>
+  </div>
+  <br>
+  
+  <!-- Sección de Chat Grupal -->
+  <div id="inputGrupal">   
+    <h3>Enviar mensaje a chat grupal:</h3> 
+    <input type="text" id="message" placeholder="Escribe un mensaje" disabled>
+    <button id="btnEnviarGrupal" onclick="enviarMensajeGrupalServidor()" disabled>Enviar mensaje</button>
+  </div>
+  <br>
+  
+  <!-- Sección de Chat Privado -->
+  <div id="inputPrivado">    
+    <h3>Enviar mensaje a chat privado:</h3> 
+    <input type="text" id="nicknameDestino" placeholder="nickname de destino" disabled>
+    <input type="text" id="messagePrivado" placeholder="Escribe un mensaje" disabled>
+    <button id="btnEnviarPrivado" onclick="enviarMensajePrivadoServidor()" disabled>Enviar mensaje</button>
+  </div>
+  <br>
+
+  <!-- Sección de Reacciones -->
+  <div id="seccionReacciones">
+    <h3>Reacciones a la canción actual:</h3>
+    <div id="reacciones">
+      <i class="fa-solid fa-thumbs-up reaction icon-like" data-reaction="like" onclick="enviarReaccionServidor(event)" title="Me gusta"></i>
+      <i class="fa-solid fa-heart reaction icon-heart" data-reaction="heart" onclick="enviarReaccionServidor(event)" title="Me encanta"></i>
+      <i class="fa-solid fa-face-sad-tear reaction icon-sad" data-reaction="sad" onclick="enviarReaccionServidor(event)" title="Triste"></i>
+      <i class="fa-solid fa-face-laugh reaction icon-fun" data-reaction="fun" onclick="enviarReaccionServidor(event)" title="Divertido"></i>
+    </div>
+    
+    <p><small>💡 Nota: Solo puedes reaccionar si estás reproduciendo una canción</small></p>
+
+    <div id="reaccionesRecibidas">
+      <h4>Reacciones en tiempo real:</h4>
+      <div id="mensajes">
+        <!-- Las reacciones de usuarios reproduciendo la misma canción se mostrarán aquí -->
+      </div>
+    </div>
+
+    <div id="notificacionesCancionesContainer">
+      <h4>Notificaciones de usuarios:</h4>
+      <div id="notificacionesCanciones">
+        <!-- Las notificaciones de usuarios que inician/detienen reproducción se mostrarán aquí -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de Mensajes -->
+  <div id="chat">
+    <h3>Usuarios conectados:</h3>
+    <div id="usuariosConectados">
+      <!-- Los usuarios conectados se mostrarán aquí -->
+    </div>
+    
+    <h3>Mensajes del chat grupal:</h3>
+    <div id="mensajesGrupales">
+      <!-- Los mensajes grupales se mostrarán aquí -->
+    </div>
+    
+    <h3>Mensajes del chat privado:</h3>
+    <div id="mensajesPrivados">
+      <!-- Los mensajes privados se mostrarán aquí -->
+    </div>
+  </div>  
+</body>
+</html>
+
+
